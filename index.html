@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T-Cart LAN Racer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">MarioCart-inspiriertes LAN Racing</p>
+        <h1>T-Cart Turbo Arena</h1>
+        <p class="lead">
+          Baue eigene Strecken, stelle dein Kart zusammen und starte lokale LAN-Rennen mit Freunden
+          und smarten COM-Gegnern.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button class="primary" id="start-race">Rennen starten</button>
+        <button class="ghost" id="open-builder">Streckenbau öffnen</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Lobby & LAN Multiplayer</h2>
+        <div class="grid two">
+          <label>
+            <span>Spielmodus</span>
+            <select id="mode-select">
+              <option value="lan">LAN Multiplayer</option>
+              <option value="local">Lokaler Splitscreen</option>
+              <option value="practice">Time Trial</option>
+            </select>
+          </label>
+          <label>
+            <span>Raumname</span>
+            <input id="room-name" placeholder="z. B. Wohnzimmer-Cup" />
+          </label>
+          <label>
+            <span>COM-Gegner</span>
+            <input id="cpu-count" type="range" min="0" max="7" value="3" />
+            <strong id="cpu-label">3 COM</strong>
+          </label>
+          <label>
+            <span>LAN Status</span>
+            <div class="status" id="lan-status">Verbinden ...</div>
+          </label>
+        </div>
+        <div class="lan-actions">
+          <button class="secondary" id="host-room">Raum hosten</button>
+          <button class="secondary" id="join-room">Raum beitreten</button>
+        </div>
+        <ul class="lan-log" id="lan-log"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Charakter & Fahrzeug</h2>
+        <div class="grid two">
+          <label>
+            <span>Charakter</span>
+            <select id="character-select"></select>
+          </label>
+          <label>
+            <span>Fahrzeug</span>
+            <select id="vehicle-select"></select>
+          </label>
+          <label>
+            <span>Item Loadout</span>
+            <select id="item-select"></select>
+          </label>
+          <div class="stats">
+            <div><span>Speed</span><strong id="speed-stat">0</strong></div>
+            <div><span>Handling</span><strong id="handling-stat">0</strong></div>
+            <div><span>Boost</span><strong id="boost-stat">0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Streckenauswahl</h2>
+        <div class="grid two">
+          <label>
+            <span>Strecke</span>
+            <select id="track-select"></select>
+          </label>
+          <label>
+            <span>Rundenzahl</span>
+            <input id="lap-count" type="number" min="1" max="9" value="3" />
+          </label>
+        </div>
+        <div class="track-preview">
+          <canvas id="track-canvas"></canvas>
+          <div>
+            <h3 id="track-name">--</h3>
+            <p id="track-desc">Wähle eine Strecke oder baue deine eigene im Streckenbau-Menü.</p>
+            <div class="tag-row" id="track-tags"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="builder" id="builder">
+      <div class="builder-header">
+        <h2>Streckenbau Studio</h2>
+        <button class="ghost" id="close-builder">Schließen</button>
+      </div>
+      <div class="builder-body">
+        <div class="builder-tools">
+          <h3>Bauteile</h3>
+          <div class="tool-grid" id="tool-grid"></div>
+          <label>
+            <span>Streckenname</span>
+            <input id="custom-track-name" placeholder="Deine Strecke" />
+          </label>
+          <label>
+            <span>Beschreibung</span>
+            <textarea id="custom-track-desc" rows="3"></textarea>
+          </label>
+          <button class="primary" id="save-track">Strecke speichern</button>
+          <button class="secondary" id="reset-track">Raster löschen</button>
+        </div>
+        <div class="builder-canvas">
+          <canvas id="builder-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Tip: Starte <code>node server.js</code> für LAN Multiplayer Sync.</p>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
